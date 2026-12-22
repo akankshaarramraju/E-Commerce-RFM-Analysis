@@ -1,0 +1,5 @@
+-> Group aggregate: count(o.order_id), sum(oi.line_total)  (cost=3082 rows=1000) (actual time=0.76..38.8 rows=200 loops=1)
+    -> Nested loop inner join  (cost=2530 rows=5520) (actual time=0.386..37 rows=5556 loops=1)
+        -> Filter: ((o.customer_id between 1050 and 1250) and (o.order_date >= TIMESTAMP'2025-09-01 00:00:00'))  (cost=598 rows=986) (actual time=0.241..3.65 rows=933 loops=1)
+            -> Covering index range scan on o using idx_customer_order_date over (1050 <= customer_id <= 1250 AND '2025-09-01 00:00:00' <= order_date)  (cost=598 rows=2959) (actual time=0.228..2.57 rows=2959 loops=1)
+        -> Index lookup on oi using order_id (order_id=o.order_id)  (cost=1.4 rows=5.6) (actual time=0.0286..0.0344 rows=5.95 loops=933)
